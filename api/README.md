@@ -1,4 +1,4 @@
-# Run & Test (local)
+cd # Run & Test (local)
 
 Follow these step-by-step commands from the repository root to install dependencies, run tests, run the API locally, and build/run the Docker image.
 
@@ -30,7 +30,7 @@ Explanation: starts the Flask development server listening on `0.0.0.0:8080`. Vi
 4) Build the Docker image
 
 ```bash
-docker build -t gists-api:latest .
+docker build -t github-gists-api:2.0 .
 ```
 
 Explanation: builds an image from `api/Dockerfile`. The image exposes port `8080` and runs `app.py`.
@@ -38,7 +38,7 @@ Explanation: builds an image from `api/Dockerfile`. The image exposes port `8080
 5) Run the Docker container
 
 ```bash
-docker run --rm -p 8080:8080 gists-api:latest
+docker run --rm -p 8080:8080 github-gists-api:2.0
 ```
 
 Explanation: maps container port `8080` to host `8080`. The API will be reachable at `http://localhost:8080/<user>`.
@@ -46,3 +46,9 @@ Explanation: maps container port `8080` to host `8080`. The API will be reachabl
 Notes:
 - The tests perform live calls to the GitHub API; for deterministic tests consider using mocks.
 - If `python` or `docker` are not on your PATH, run the appropriate platform-specific executables.
+
+Alternatinvely to push it in docker hub and test it from direct cloud container apps
+
+docker build -t ketanmehra2910/github-gists-api:2.0 .
+
+docker push ketanmehra2910/github-gists-api:2.0

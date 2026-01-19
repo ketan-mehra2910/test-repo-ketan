@@ -1,0 +1,21 @@
+# Python virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Git & IDE
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Tests & docs (optional)
+test_app.py
+README.md
+
+# OS
+.DS_Store
+Thumbs.db
